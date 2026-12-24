@@ -52,7 +52,7 @@ node tools/make-example.mjs 2026      # rebuild example.js after changing core.j
 
 The tests use invented people whose numbers can be worked out on paper (`test/people.mjs`).
 
-The signature is `SIG` in `story.js` (the last slide and every saved picture) and the byline and footer in `index.html`.
+The signature is `SIG` in `story.js` (the last slide and every saved picture) and the top links, byline and footer in `index.html`.
 
 ## Known limits
 
