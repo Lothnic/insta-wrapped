@@ -86,8 +86,15 @@ $('#hide').onchange=e=>{Story.hide(e.target.checked);fresh()};
 
 /* ---------- the lines that stretch across the page ---------- */
 function lines(){for(const p of [$('h1'),$('.no')])for(const e of p.children){const w=p.clientWidth;if(!w)continue;const cap=p.tagName==='H1'?Math.min(innerHeight*.24,w*.3):Math.min(w*.26,330);Story.fit(e,w*.995,cap,cap*1.25)}
-  $('.by').style.setProperty('--f',$('h1').lastElementChild.style.fontSize);const s=$('.sign');if(s.clientWidth)Story.fit(s.firstElementChild,s.clientWidth*1.018,1,1e4)}
+  $('.by').style.setProperty('--f',$('h1').lastElementChild.style.fontSize);const s=$('.sign');if(s.clientWidth)Story.fit(s.firstElementChild,s.clientWidth*1.018,1,1e4);tint()}
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(lines,80)});
+
+/* ---------- the navbar takes the colour of the section it's over ---------- */
+const bar=$('.bar'), bands=$$('.band');let bt;
+function tint(){const y=bar.offsetHeight-1,b=bands.find(e=>{const r=e.getBoundingClientRect();return r.top<=y&&r.bottom>y}),c=b?b.className.replace('band','bar'):'bar';if(c===bar.className)return;
+  bar.className=c;bar.style.transitionDuration='.25s';clearTimeout(bt);bt=setTimeout(()=>{bar.style.transitionDuration=''},300)} // quick between sections, then back to the page's own pace for when the slide changes
+addEventListener('scroll',tint,{passive:true});
+
 if(history.state&&history.state.play)history.replaceState(null,'');
 Story.ready.then(()=>{lines();Story.mode('preview');Story.load(EX);body.classList.add('ready')});
 })();
