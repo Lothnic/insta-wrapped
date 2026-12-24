@@ -18,7 +18,7 @@ Open `index.html` in a browser and choose an export zip. If Instagram split the 
 
 ## Put it online
 
-It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live by itself, usually within a minute. Other branches get their own preview address.
+It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live by itself, usually within a minute, so run the tests first (see below). Other branches get their own preview address.
 
 `.vercelignore` keeps the tests, the tools and this README out of it. Any other host for plain files works too. If the address changes, update the three full links near the top of `index.html`, or shared links won't show the picture, and `SITE` in `story.js`, which is printed on saved pictures.
 
