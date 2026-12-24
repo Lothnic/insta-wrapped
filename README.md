@@ -18,11 +18,7 @@ Open `index.html` in a browser and choose an export zip. If Instagram split the 
 
 ## Put it online
 
-It lives at https://insta.lothnic.dev, on Vercel (project `insta-wrapped`). To publish changes, run this in the folder:
-
-```
-npx vercel --prod
-```
+It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live by itself, usually within a minute. Other branches get their own preview address.
 
 `.vercelignore` keeps the tests, the tools and this README out of it. Any other host for plain files works too. If the address changes, update the three full links near the top of `index.html`, or shared links won't show the picture, and `SITE` in `story.js`, which is printed on saved pictures.
 
@@ -65,6 +61,8 @@ The signature is `SIG` in `story.js` (the last slide and every saved picture) an
 - It needs a browser from about 2023 or later to open a zip. Older ones can use the unzipped folder.
 - Instagram changes its file format now and then. `norm()` in `core.js` is where a new shape would be added.
 
-The typefaces are under the SIL Open Font License, included as `FONTS.txt`.
+## Licence
+
+The code is under the [MIT licence](LICENSE). The two typefaces inside `fonts.js` have their own, the SIL Open Font License, included as [`FONTS.txt`](FONTS.txt).
 
 Not made by, or connected to, Instagram, Meta or Spotify.
