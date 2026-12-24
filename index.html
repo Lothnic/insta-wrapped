@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- connect-src 'none': this page can't send anything anywhere, and the browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Instagram Wrapped by lothnic</title>
+<meta name="author" content="lothnic">
+<meta name="description" content="Make your own Instagram Wrapped from the data file Instagram gives you. It’s counted on your device, nothing is uploaded, and there’s no AI.">
+<meta property="og:site_name" content="lothnic">
+<meta property="og:title" content="Instagram Wrapped by lothnic">
+<meta property="og:description" content="Your year of likes, reels and DMs, counted on your own device.">
+<!-- link previews need full addresses: change these three if the site moves -->
+<link rel="canonical" href="https://insta.lothnic.dev/">
+<meta property="og:url" content="https://insta.lothnic.dev/">
+<meta property="og:image" content="https://insta.lothnic.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#87003a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23A50044'/%3E%3Cg fill='%23FFC800'%3E%3Ccircle cx='13' cy='17' r='4.2'/%3E%3Ccircle cx='16.5' cy='28' r='4.2'/%3E%3Ccircle cx='20' cy='39' r='4.2'/%3E%3Ccircle cx='24' cy='49' r='4.2'/%3E%3Ccircle cx='28' cy='38.5' r='4.2'/%3E%3Ccircle cx='40' cy='49' r='4.2'/%3E%3Ccircle cx='36' cy='38.5' r='4.2'/%3E%3Ccircle cx='44' cy='39' r='4.2'/%3E%3Ccircle cx='47.5' cy='28' r='4.2'/%3E%3Ccircle cx='51' cy='17' r='4.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='28' r='4.2' fill='%23FFB3C7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="fonts.js"></script>
+</head>
+<body data-bg="garnet">
+
+<main id="site">
+<header id="top">
+  <div class="pitch">
+    <h1 aria-label="Instagram Wrapped"><span aria-hidden="true">Instagram</span><span aria-hidden="true">Wrapped</span></h1>
+    <p class="by">by <a class="lot" href="https://lothnic.dev" target="_blank" rel="noopener" aria-label="lothnic">LOTH<span class="flip">N</span>IC</a></p>
+    <p class="lead">Your year of likes, reels and DMs, counted from the data file Instagram lets you download.</p>
+    <div class="do"><button class="btn" data-pick>Choose your file</button><a class="link" href="#get">I don’t have it yet</a></div>
+    <p class="fine">It’s read on this device and never uploaded. The numbers are plain maths, no AI.</p>
+    <p id="msg" class="msg" role="alert" tabindex="-1"></p>
+    <noscript><p class="msg on">This page does all its counting in your browser, so it needs JavaScript switched on.</p></noscript>
+  </div>
+  <div class="demo">
+    <div id="slot"><div id="stage" class="stage" aria-roledescription="carousel" aria-label="Instagram Wrapped, slide by slide">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div id="ui"><div id="segs" aria-hidden="true"></div>
+        <button id="pp" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5v14M17 5v14"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+        <button id="mn" aria-label="Save, share and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
+      <p id="live" class="sr" aria-live="polite"></p>
+    </div></div>
+    <p class="cap">An example. This person is made up.</p>
+  </div>
+</header>
+
+<section id="get" class="band snow">
+  <h2>Get your file</h2>
+  <ol class="steps">
+    <li><h3>Open the export page</h3><p><a href="https://accountscenter.instagram.com/info_and_permissions/dyi/?source=external&amp;account_type=1&amp;format=JSON&amp;date_range=LAST_YEAR&amp;quality=LOW&amp;locale_override=en_US" target="_blank" rel="noopener noreferrer">Go straight to it</a> and log in. In the app, it’s under your profile, ☰, Accounts Centre, Your information and permissions, Export your information.</p></li>
+    <li><h3>Create an export</h3><p>Pick your Instagram account, then Export to device.</p></li>
+    <li><h3>Check these three</h3>
+      <dl class="set"><div><dt>Date range</dt><dd>Last year</dd></div><div><dt>Format</dt><dd>JSON</dd></div><div><dt>Media quality</dt><dd>Lowest</dd></div></dl>
+      <p>The link above asks for these, but look before you start. Format matters most: an HTML export can’t be counted. For earlier years too, pick All time.</p></li>
+    <li><h3>Start the export and wait</h3><p>Instagram emails you when it’s ready, which can take minutes or a few days. The download stays up for four days.</p></li>
+    <li><h3>Choose the zip here</h3><p>Leave it zipped. If Instagram split it into several, choose them all together.</p>
+      <p class="do"><button class="btn" data-pick>Choose your file</button><button class="link" id="folder">I’ve already unzipped it</button></p></li>
+  </ol>
+</section>
+
+<section id="where" class="band night">
+  <h2>Where your file goes</h2>
+  <p class="no" aria-label="Nowhere."><span aria-hidden="true">Nowhere.</span></p>
+  <div class="three">
+    <p>Your browser opens it right here and does the counting itself. No server ever sees it, and there’s no account to make.</p>
+    <p>The page is set up so that your browser blocks it from sending anything. To check, turn on airplane mode before you choose your file. It still works.</p>
+    <p>Close the tab and it’s forgotten. Nothing is saved, not even a cookie.</p>
+  </div>
+</section>
+
+<section id="how" class="band gold">
+  <h2>How it’s counted</h2>
+  <p class="lead">Counting, sorting and a little statistics. The same file always gives the same answers.</p>
+  <dl class="maths" id="maths">
+    <div><dt>Minutes</dt><dd>Separate clock minutes in which you liked, commented, saved, posted, voted or sent something. Scrolling leaves no record, so your real screen time is higher.</dd></div>
+    <div><dt>Last tap</dt><dd>For each night, the longest quiet stretch between 8 pm and 2 pm the next day. It starts at your last tap and ends at your first. The slide shows your median night.</dd></div>
+    <div><dt>Reels watched</dt><dd>Every reel on the watched list in your file. Instagram only includes the last few weeks.</dd></div>
+    <div><dt>Reels all year</dt><dd>An estimate, scaled up from those weeks in two ways. By likes: reels watched for each reel you liked, times every reel you liked this year. By days: reels watched per day here, times all your days here. The slide shows the middle of the two.</dd></div>
+    <div><dt>Phases</dt><dd>For each hashtag on posts you liked, the days where it’s most crowded compared with all your likes. It’s the scan statistic used to spot disease outbreaks. Hashtags that travel together count as one, and spam tags are dropped.</dd></div>
+    <div><dt>Your word</dt><dd>For every word you type, how much likelier you are to use it than the people in your chats, taking the cautious end of the 95% range.</dd></div>
+    <div><dt>Messages</dt><dd>Texts, shares, photos, videos and voice notes. Reactions, calls and system lines don’t count. Two chats with exactly the same full name are treated as one person.</dd></div>
+    <div><dt>1 in every few minutes</dt><dd>Clock minutes with a message between the two of you, out of every minute of the year so far. Under one an hour, you get a count of days.</dd></div>
+    <div><dt>Your type</dt><dd>The first half comes from your usual last tap or busiest hour. The second is whichever habit is furthest above a fixed yardstick, such as 45 likes or 2.5 forwarded reels a day.</dd></div>
+  </dl>
+</section>
+
+<footer id="made" class="band royal">
+  <h2>Made by</h2>
+  <p class="sign"><a class="lot" href="https://lothnic.dev" target="_blank" rel="noopener" aria-label="lothnic">LOTH<span class="flip">N</span>IC</a></p>
+  <div class="ends">
+    <p>Not made by, or connected to, Instagram, Meta or Spotify.</p>
+    <p class="links"><a class="link" href="https://lothnic.dev" target="_blank" rel="noopener">lothnic.dev</a><a class="link" href="https://github.com/Lothnic/insta-wrapped" target="_blank" rel="noopener">Code on GitHub</a><a class="link" href="https://buymeacoffee.com/lothnic" target="_blank" rel="noopener">Buy me a coffee</a><a class="link" href="#top">Back to the top</a></p>
+  </div>
+</footer>
+</main>
+
+<div id="show" hidden>
+  <button class="nav" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <div id="seat"></div>
+  <button class="nav" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+</div>
+
+<div id="drop" aria-hidden="true"><p>Drop it</p></div>
+
+<dialog id="menu" aria-labelledby="mh">
+  <h2 id="mh" tabindex="-1">Save and settings</h2>
+  <button class="row" data-do="one">Save this slide</button>
+  <button class="row" data-do="all">Save every slide</button>
+  <label class="row">Hide friends’ names<input type="checkbox" role="switch" id="hide"></label>
+  <div class="row" id="yearrow"><span id="yl">Year</span><span id="years" role="group" aria-labelledby="yl"></span></div>
+  <button class="row" data-do="how">How it’s counted</button>
+  <button class="row" data-do="exit">Leave this Wrapped</button>
+  <p id="mstat" role="status"></p>
+  <button class="btn" data-do="close">Done</button>
+</dialog>
+<dialog id="notes" aria-labelledby="nh"><h2 id="nh" tabindex="-1">How it’s counted</h2><div id="nbody"></div><button class="btn" data-do="close">Done</button></dialog>
+
+<input type="file" id="file" multiple accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream,.json,application/json" hidden>
+<input type="file" id="dir" webkitdirectory hidden>
+<script src="core.js"></script>
+<script src="example.js"></script>
+<script src="story.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
