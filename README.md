@@ -65,6 +65,6 @@ The signature is `SIG` in `story.js` (the last slide and every saved picture) an
 - It needs a browser from about 2023 or later to open a zip. Older ones can use the unzipped folder.
 - Instagram changes its file format now and then. `norm()` in `core.js` is where a new shape would be added.
 
-The typefaces are under the SIL Open Font License, included as `FONTS-LICENSE.txt`.
+The typefaces are under the SIL Open Font License, included as `FONTS.txt`.
 
 Not made by, or connected to, Instagram, Meta or Spotify.
