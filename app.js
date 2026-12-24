@@ -33,19 +33,20 @@ const SAY={
   old:'This browser is too old to open the zip. Update it, or unzip the file and use “I’ve already unzipped it”.',
   crash:'Something went wrong while counting. Try again, or use a different browser.'};
 const EX=EXAMPLE(), seat=()=>$('#seat').append($('#stage')), home=()=>$('#slot').append($('#stage'));
-let playing=false,years=[];
-function fail(code){msg.textContent=SAY[code]||SAY.crash;msg.classList.add('on');scrollTo({top:0});msg.focus({preventScroll:true})}
+let playing=false,years=[],was=0,oops=''; // how far down the page they were, and what to tell them once they're back on it
+function fail(code){msg.textContent=SAY[code]||SAY.crash;msg.classList.add('on');msg.focus({preventScroll:true});msg.scrollIntoView({block:'nearest',behavior:'instant'})}
 async function open(files){
   if(!files.length)return;const id=++run;msg.classList.remove('on');msg.textContent='';
   const list=files.map(f=>({name:f.path||f.webkitRelativePath||f.name,blob:f.file||f}));
-  if(!playing){playing=true;try{history.pushState({play:1},'')}catch{}body.classList.add('play');$('#show').hidden=false;seat()}
+  if(!playing){playing=true;was=scrollY;try{history.scrollRestoration='manual';history.pushState({play:1},'')}catch{}body.classList.add('play');$('#show').hidden=false;seat()}
   Story.mode('play');Story.counting(true);const t=performance.now();
   try{const d=await count({files:list},p=>{if(id===run)Story.counted(p.likes||0,p.msgs||0)});if(id!==run)return;
     await wait(Math.max(0,1300-(performance.now()-t)));if(id!==run)return;years=d.years;chips(d.r.y);await Story.load(d.r,d.pics);$('#stage [data-go=next]')?.focus({preventScroll:true})}
-  catch(e){if(id!==run)return;console.warn(e.err||e,e.why||'');leave();fail(e.err)}
+  catch(e){if(id!==run)return;console.warn(e.err||e,e.why||'');oops=e.err||'crash';leave()}
 }
 function leave(){if(!playing)return;if(history.state&&history.state.play)history.back();else shut()} // the back button does the same thing
-function shut(){run++;stop();playing=false;years=[];$$('dialog[open]').forEach(d=>d.close());$('#hide').checked=false;if(Story.hidden)Story.hide(false);body.classList.remove('play');$('#show').hidden=true;home();Story.mode('preview');Story.load(EX);lines()}
+function shut(){run++;stop();playing=false;years=[];$$('dialog[open]').forEach(d=>d.close());$('#hide').checked=false;if(Story.hidden)Story.hide(false);body.classList.remove('play');$('#show').hidden=true;home();Story.mode('preview');Story.load(EX);lines();
+  scrollTo({top:oops?0:was,behavior:'instant'});if(oops)fail(oops);oops='';setTimeout(()=>{history.scrollRestoration='auto'},300)} // back where they were, or at the top, where the message is
 addEventListener('popstate',()=>{if(playing)shut()});
 
 const file=$('#file'), dir=$('#dir');

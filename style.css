@@ -38,7 +38,7 @@ h1 span{display:block;font:900 80px/1.03 Any,Fam,sans-serif;font-stretch:var(--w
 .link,.steps a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.24em}
 .link:hover,.steps a:hover{text-decoration-thickness:4px}
 .fine{margin-top:20px;font-size:16px;max-width:30em;opacity:.9}
-.msg{display:none;margin-top:22px;padding:16px 20px;background:var(--gold);color:var(--night);border-radius:12px;font-weight:600;max-width:34em}
+.msg{display:none;margin-top:22px;padding:16px 20px;background:var(--gold);color:var(--night);border-radius:12px;font-weight:600;max-width:34em;outline:0;scroll-margin:80px 0 24px}
 .msg.on{display:block}
 .demo{display:flex;flex-direction:column;align-items:center;gap:14px}
 #slot{width:min(100%,calc((100svh - 180px)*9/16),440px);aspect-ratio:9/16}
