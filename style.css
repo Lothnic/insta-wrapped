@@ -21,6 +21,8 @@ button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-c
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:clamp(14px,5.4vw,28px);padding:calc(16px + env(safe-area-inset-top)) max(var(--pad),calc((100% - 1360px)/2 + var(--pad))) 16px;font-size:clamp(13px,4.1vw,16px);line-height:24px;white-space:nowrap;background:color-mix(in oklab,var(--bg) 84%,#000);color:var(--ink);transition:background-color .7s,color .4s}
 #top{min-height:calc(100svh - 56px);display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,88px);padding:clamp(20px,4vh,48px) var(--pad);max-width:1360px;margin:auto;scroll-margin-top:100px}
 .bar .link{padding:10px 0;margin:-10px 0}.bar .link:first-child{margin-right:auto}
+/* until the typefaces arrive, the title waits in a plain one, in a box as tall as the finished title so nothing jumps */
+body:not(.ready) .bar{overflow:hidden}body:not(.ready) h1{container-type:inline-size}body:not(.ready) h1 span{font-size:min(17cqw,14svh);line-height:min(24.72svh,30.9cqw)}
 h1 span{display:block;font:900 80px/1.03 Any,Fam,sans-serif;font-stretch:var(--w,100%);white-space:nowrap}
 /* the signature: LOTHNIC with its N turned round. It always takes the text colour */
 .lot{position:relative;color:inherit;text-decoration:none;font-family:Any,Fam,sans-serif;font-weight:900;white-space:nowrap}
@@ -47,12 +49,13 @@ h1 span{display:block;font:900 80px/1.03 Any,Fam,sans-serif;font-stretch:var(--w
 #slot .stage{width:100%;height:100%;border-radius:18px}
 .cap{font-size:15px;opacity:.85}
 .band{padding:clamp(72px,10vh,120px) max(var(--pad),calc((100% - 1360px)/2 + var(--pad)))}
-:is(#top,.band) :is(a,button){scroll-margin-top:80px} /* so the bar never covers what the keyboard lands on */
+:is(#top,.band) :is(a,button,summary){scroll-margin-top:80px} /* so the bar never covers what the keyboard lands on */
 .band.snow,.bar.snow{background:var(--snow);color:var(--night);--ink:var(--night);--bg:var(--snow)}
 .band.night,.bar.night{background:var(--night);color:#fff;--ink:#fff;--bg:var(--night)}
 .band.royal,.bar.royal{background:var(--royal);color:#fff;--ink:#fff;--bg:var(--royal)}
 .band.gold,.bar.gold{background:var(--gold);color:var(--night);--ink:var(--night);--bg:var(--gold)}
 .band h2{font:900 clamp(38px,5.6vw,84px)/.92 Any,sans-serif;font-stretch:88%;margin-bottom:clamp(28px,5vh,56px);text-wrap:balance}
+.band.blush,.bar.blush{background:var(--blush);color:#5E0027;--ink:#5E0027;--bg:var(--blush)}
 .steps{list-style:none;counter-reset:s;padding:0;max-width:860px}
 @media (min-width:1000px){#get{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 clamp(32px,5vw,88px);align-items:start}#get h2{position:sticky;top:clamp(72px,10vh,120px)}.steps>li:first-child{padding-top:0}}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:clamp(52px,8vw,112px) 1fr;padding:clamp(18px,3vh,28px) 0}
@@ -71,6 +74,13 @@ h1 span{display:block;font:900 80px/1.03 Any,Fam,sans-serif;font-stretch:var(--w
 .maths div{break-inside:avoid;padding-bottom:26px}
 .maths dt{font:800 21px/1.15 Any,sans-serif;font-stretch:84%;margin-bottom:5px}
 .maths dd{margin:0;max-width:34em;text-wrap:pretty}
+.asks{max-width:1000px}
+.asks summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:14px 0;cursor:pointer;list-style:none}
+.asks summary::-webkit-details-marker{display:none}
+.asks summary::after{content:"+";font:800 54px/.4 Any,sans-serif;translate:0 .06em;transition:rotate .25s cubic-bezier(.16,1,.3,1)}.asks [open]>summary::after{rotate:45deg}
+.asks h3{font:800 clamp(21px,2.5vw,34px)/1.12 Any,Fam,sans-serif;font-stretch:84%;text-wrap:balance}
+@media (hover:hover){.asks summary:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}}
+.asks p{max-width:36em;padding:2px 0 22px;text-wrap:pretty}.asks a{color:inherit;font-weight:600;text-underline-offset:.2em}
 .sign{font:900 60px/.95 Any,Fam,sans-serif}.sign .lot{display:inline-block;font-stretch:var(--w,100%);margin-left:-.069em} /* the L starts level with the text */
 .ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;margin-top:clamp(24px,5vh,48px);font-size:16px;text-wrap:balance}.links{display:flex;flex-wrap:wrap;gap:14px 28px}
 #drop{position:fixed;inset:0;display:grid;place-items:center;background:var(--gold);color:var(--night);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9}

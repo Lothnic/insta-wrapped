@@ -4,23 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- connect-src 'none': this page can't send anything anywhere, and the browser enforces it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src blob: data: https://insta.lothnic.dev/icon.png; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Instagram Wrapped by lothnic</title>
+<title>Instagram Wrapped 2026: make yours, no login | lothnic</title>
 <meta name="author" content="lothnic">
-<meta name="description" content="Make your own Instagram Wrapped from the data file Instagram gives you. It’s counted on your device, nothing is uploaded, and there’s no AI.">
+<meta name="description" content="There’s no official Instagram Wrapped, so make your own: a free year in review of your likes, reels and DMs. No login, and nothing is uploaded.">
 <meta property="og:site_name" content="lothnic">
 <meta property="og:title" content="Instagram Wrapped by lothnic">
 <meta property="og:description" content="Your year of likes, reels and DMs, counted on your own device.">
-<!-- link previews need full addresses: change these three if the site moves -->
+<!-- these need full addresses: if the site moves, change them here and in robots.txt and sitemap.xml -->
 <link rel="canonical" href="https://insta.lothnic.dev/">
 <meta property="og:url" content="https://insta.lothnic.dev/">
 <meta property="og:image" content="https://insta.lothnic.dev/share.jpg">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#87003a">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23A50044'/%3E%3Cg fill='%23FFC800'%3E%3Ccircle cx='13' cy='17' r='4.2'/%3E%3Ccircle cx='16.5' cy='28' r='4.2'/%3E%3Ccircle cx='20' cy='39' r='4.2'/%3E%3Ccircle cx='24' cy='49' r='4.2'/%3E%3Ccircle cx='28' cy='38.5' r='4.2'/%3E%3Ccircle cx='40' cy='49' r='4.2'/%3E%3Ccircle cx='36' cy='38.5' r='4.2'/%3E%3Ccircle cx='44' cy='39' r='4.2'/%3E%3Ccircle cx='47.5' cy='28' r='4.2'/%3E%3Ccircle cx='51' cy='17' r='4.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='28' r='4.2' fill='%23FFB3C7'/%3E%3C/svg%3E">
+<!-- for home screens and search engines. The policy above allows this one picture by its full address -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://insta.lothnic.dev/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Instagram Wrapped by lothnic","alternateName":["Insta Wrapped","insta.lothnic.dev"],"url":"https://insta.lothnic.dev/"},
+{"@type":"WebApplication","name":"Instagram Wrapped by lothnic","url":"https://insta.lothnic.dev/","description":"Makes a yearly recap of your likes, reels and DMs from the data file Instagram gives you. It runs in your browser and nothing is uploaded.","image":"https://insta.lothnic.dev/share.jpg","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"author":{"@type":"Person","name":"lothnic","url":"https://lothnic.dev"}}
+]}
+</script>
 <link rel="stylesheet" href="style.css">
-<script src="fonts.js"></script>
+<script defer src="fonts.js"></script>
+<script defer src="core.js"></script>
+<script defer src="example.js"></script>
+<script defer src="story.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body data-bg="garnet">
 
@@ -28,7 +41,7 @@
 <nav class="bar"><a class="link" href="https://lothnic.dev" target="_blank" rel="noopener">lothnic.dev</a><a class="link" href="https://github.com/Lothnic/insta-wrapped" target="_blank" rel="noopener">Code on GitHub</a><a class="link" href="https://buymeacoffee.com/lothnic" target="_blank" rel="noopener">Buy me a coffee</a></nav>
 <header id="top">
   <div class="pitch">
-    <h1 aria-label="Instagram Wrapped"><span aria-hidden="true">Instagram</span><span aria-hidden="true">Wrapped</span></h1>
+    <h1><span>Instagram</span> <span>Wrapped</span></h1>
     <p class="by">by <a class="lot" href="https://lothnic.dev" target="_blank" rel="noopener" aria-label="lothnic">LOTH<span class="flip">N</span>IC</a></p>
     <p class="lead">Your year of likes, reels and DMs, counted from the data file Instagram lets you download.</p>
     <div id="inapp" class="msg"><p></p><button class="link">Copy the link</button><span role="status"></span></div>
@@ -67,7 +80,7 @@
 
 <section id="where" class="band night">
   <h2>Where your file goes</h2>
-  <p class="no" aria-label="Nowhere."><span aria-hidden="true">Nowhere.</span></p>
+  <p class="no"><span>Nowhere.</span></p>
   <div class="three">
     <p>Your browser opens it right here and does the counting itself. No server ever sees it, and there’s no account to make.</p>
     <p>The page is set up so that your browser blocks it from sending anything. To check, turn on airplane mode before you choose your file. It still works.</p>
@@ -89,6 +102,22 @@
     <div><dt>1 in every few minutes</dt><dd>Clock minutes with a message between the two of you, out of every minute of the year so far. Under one an hour, you get a count of days.</dd></div>
     <div><dt>Your type</dt><dd>The first half comes from your usual last tap or busiest hour. The second is whichever habit is furthest above a fixed yardstick, such as 45 likes or 2.5 forwarded reels a day.</dd></div>
   </dl>
+</section>
+
+<section id="questions" class="band blush">
+  <h2>Questions about Instagram Wrapped</h2>
+  <div class="asks">
+    <details open><summary><h3>Does Instagram have its own Wrapped?</h3></summary><p>No. Spotify makes one for its listeners, but Instagram doesn’t give you a yearly recap of your own numbers. Every Instagram Wrapped you see was made by somebody else, this one included. It counts the data file Instagram lets you download.</p></details>
+    <details><summary><h3>How do I get my Instagram Wrapped for 2026?</h3></summary><p>Ask Instagram for your file, wait for the email, then choose the zip here. <a href="#get">The five steps are above.</a> It’s free. The slow part is Instagram, which can take minutes or a few days.</p></details>
+    <details><summary><h3>When does Instagram Wrapped come out?</h3></summary><p>There’s no release day. You can make yours now, and it covers the year up to the day you asked for your file. For all of 2026, ask in January and set the date range to All time.</p></details>
+    <details><summary><h3>Is it safe?</h3></summary><p>It never asks for your Instagram password, and your file never leaves your device. <a href="https://github.com/Lothnic/insta-wrapped" target="_blank" rel="noopener">The code is public</a>, so anyone can check. Be careful with any Wrapped that wants your Instagram login.</p></details>
+    <details><summary><h3>What does it show?</h3></summary><p>How many posts and reels you liked and whose, the topics you went through, how late you stay up, the reels you watched and sent to friends, your word, your emoji, your closest chat, your nicknames and your type. If your file has nothing for a slide, that slide is left out.</p></details>
+    <details><summary><h3>How many reels did I watch this year?</h3></summary><p>Instagram’s file only lists the last few weeks of reels. Those are counted exactly. The whole year is an estimate, worked out from your likes and the days you were active, and the slide says so.</p></details>
+    <details><summary><h3>Can it show my screen time, or who viewed my profile?</h3></summary><p>No. Neither is in the file Instagram gives you, so be wary of anything that promises them.</p></details>
+    <details><summary><h3>Does it work on a phone?</h3></summary><p>Yes, on iPhone and Android, in the phone’s normal browser. There’s no app to install. If you opened this page inside Instagram, switch to Safari or Chrome so you can save the pictures.</p></details>
+    <details><summary><h3>Can I make one for 2025?</h3></summary><p>Yes. Set the date range to All time when you ask for your file. Once your Wrapped is open, you can switch years from the menu.</p></details>
+    <details><summary><h3>Do I need an AI prompt?</h3></summary><p>No. The prompts going around ask a chatbot to make a recap for you. This page has no AI in it. It counts what’s in your own file.</p></details>
+  </div>
 </section>
 
 <footer id="made" class="band royal">
@@ -124,9 +153,5 @@
 
 <input type="file" id="file" multiple accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream,.json,application/json" hidden>
 <input type="file" id="dir" webkitdirectory hidden>
-<script src="core.js"></script>
-<script src="example.js"></script>
-<script src="story.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

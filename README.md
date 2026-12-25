@@ -20,7 +20,7 @@ Open `index.html` in a browser and choose an export zip. If Instagram split the 
 
 It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live by itself, usually within a minute, so run the tests first (see below). Other branches get their own preview address.
 
-`.vercelignore` keeps the tests, the tools and this README out of it. Any other host for plain files works too. If the address changes, update the three full links near the top of `index.html`, or shared links won't show the picture, and `SITE` in `story.js`, which is printed on saved pictures.
+`.vercelignore` keeps the tests, the tools and this README out of it. Any other host for plain files works too. If the address changes, update the full links near the top of `index.html`, `robots.txt` and `sitemap.xml`, or search engines and shared links will point at the old one, and `SITE` in `story.js`, which is printed on saved pictures.
 
 ## What's what
 
@@ -33,6 +33,8 @@ It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live
 | `example.js` | Answers for the made-up person on the front page |
 | `fonts.js` | The two typefaces, kept inside so the page never fetches anything |
 | `share.jpg` | The picture for shared links |
+| `robots.txt`, `sitemap.xml`, `icon.png`, `favicon.ico` | For search engines |
+| `344bc6….txt` | Proves to Bing and others (IndexNow) that update notices come from this site |
 
 ## How the numbers work
 
@@ -53,6 +55,10 @@ node tools/make-example.mjs 2026      # rebuild example.js after changing core.j
 The tests use invented people whose numbers can be worked out on paper (`test/people.mjs`).
 
 The signature is `SIG` in `story.js` (the last slide and every saved picture) and the top links, byline and footer in `index.html`.
+
+## Every December
+
+People search for "Instagram Wrapped" with the year. Change the year in the title and under "Questions about Instagram Wrapped" in `index.html`, and the date in `sitemap.xml`.
 
 ## Known limits
 
