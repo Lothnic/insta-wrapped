@@ -70,7 +70,7 @@ h1 span{display:block;font:900 80px/1.03 Any,Fam,sans-serif;font-stretch:var(--w
 .maths dt{font:800 21px/1.15 Any,sans-serif;font-stretch:84%;margin-bottom:5px}
 .maths dd{margin:0;max-width:34em;text-wrap:pretty}
 .sign{font:900 60px/.95 Any,Fam,sans-serif}.sign .lot{display:inline-block;font-stretch:var(--w,100%);margin-left:-.069em} /* the L starts level with the text */
-.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;margin-top:clamp(24px,5vh,48px);font-size:16px}.links{display:flex;flex-wrap:wrap;gap:14px 28px}
+.ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px;margin-top:clamp(24px,5vh,48px);font-size:16px;text-wrap:balance}.links{display:flex;flex-wrap:wrap;gap:14px 28px}
 #drop{position:fixed;inset:0;display:grid;place-items:center;background:var(--gold);color:var(--night);opacity:0;pointer-events:none;transition:opacity .15s;z-index:9}
 #drop p{font:900 clamp(70px,17vw,280px)/1 Any,sans-serif;font-stretch:110%}
 .dragging #drop{opacity:.96}
