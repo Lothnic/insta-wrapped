@@ -63,6 +63,24 @@ addEventListener('dragover',e=>{if(has(e))e.preventDefault()});
 addEventListener('dragleave',e=>{if(has(e)&&--depth<=0){depth=0;body.classList.remove('dragging')}});
 addEventListener('drop',async e=>{if(!has(e))return;e.preventDefault();depth=0;body.classList.remove('dragging');open(await dropped(e.dataTransfer))});
 
+/* ---------- a reminder to come back: a calendar file made here, for 7 pm tomorrow by the device's own clock ---------- */
+const HOME=$('link[rel=canonical]').href, SHORT=HOME.replace(/^https:\/\/|\/$/g,'');
+function reminder(now=new Date()){
+  const two=n=>String(n).padStart(2,'0'), d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1), day=`${d.getFullYear()}${two(d.getMonth()+1)}${two(d.getDate())}`, esc=s=>s.replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n');
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lothnic//Instagram Wrapped//EN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${now.getTime()}-${Math.random().toString(36).slice(2)}@${SHORT}`,`DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${day}T190000`,`DTEND:${day}T191500`,
+    'SUMMARY:'+esc('Is my Instagram file ready?'),'DESCRIPTION:'+esc(`Instagram emails you when it is, and the download stays up for four days.\nOnce you have the zip, choose it at ${HOME}\nNot ready yet? Move this to another day.`),'URL:'+HOME,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc('Is my Instagram file ready?'),'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(l=>l.replace(/(.{73})(?=.)/g,'$1\r\n ')).join('\r\n')} // lines may be 75 long at most
+$('#remind').onclick=()=>{download(new File([reminder()],'instagram-file-reminder.ics',{type:'text/calendar;charset=utf-8'}));
+  $('#rstat').textContent=APP?`This app’s browser may have blocked that. Open ${SHORT} in ${REAL} and try there.`:'Open the file you just got, and your calendar will offer to add it for 7 pm.'+(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?' If that doesn’t work, use Safari.':'')};
+
+/* ---------- opened inside another app, whose browser often can't save files ---------- */
+const UA=navigator.userAgent, APP=!navigator.standalone&&/Instagram|Barcelona|FBAN|FBAV|FB_IAB|Snapchat|musical_ly|Bytedance|Twitter|LinkedInApp|\bLine\/|MicroMessenger|; ?wv\)|(?:iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(UA), REAL=/iPhone|iPod|iPad/.test(UA)?'Safari':'Chrome';
+if(APP){const box=$('#inapp'), say=$('span',box);
+  $('p',box).textContent=/Instagram/.test(UA)?'You’re in Instagram’s own browser, which often can’t save pictures. Tap the three dots at the top, then Open in external browser.':`You’re in an app’s own browser, which often can’t save pictures. Open this page in ${REAL} instead.`;
+  $('button',box).onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(HOME)}catch{const t=document.createElement('textarea');t.value=HOME;t.style.cssText='position:fixed;opacity:0';box.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}say.textContent=ok?'Copied.':SHORT};
+  box.classList.add('on')}
+const saved=s=>APP?`This app’s browser may have blocked that. If you can’t find it, open ${SHORT} in ${REAL} and save it there.`:s; // the page can't see whether a download went through
+
 /* ---------- saving ---------- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?3988292384^c>>>1:c>>>1;t[n]=c>>>0}return b=>{let c=-1;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^c>>>8;return(c^-1)>>>0}})();
 async function zip(files){const out=[],dirs=[];let at=0;for(const f of files){const b=new Uint8Array(await f.arrayBuffer()),n=new TextEncoder().encode(f.name),c=CRC(b),h=new DataView(new ArrayBuffer(30)),d=new DataView(new ArrayBuffer(46));
@@ -71,15 +89,16 @@ async function zip(files){const out=[],dirs=[];let at=0;for(const f of files){co
   const len=dirs.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,len,true);e.setUint32(16,at,true);return new File([...out,...dirs,e],`instagram-wrapped-${Story.year}.zip`,{type:'application/zip'})}
 const phone=matchMedia('(pointer: coarse)').matches, canShare=f=>phone&&navigator.canShare&&navigator.canShare({files:f});
 const download=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)};
-async function give(files){if(canShare(files)){try{await navigator.share({files});return'Shared.'}catch(e){if(e.name==='AbortError')return''}}for(const f of files)download(f);return files.length>1?`Saved ${files.length} files.`:'Saved.'}
+async function give(files){if(canShare(files)){try{await navigator.share({files});return'Shared.'}catch(e){if(e.name==='AbortError')return''}}for(const f of files)download(f);return saved(files.length>1?`Saved ${files.length} files.`:'Saved.')}
 const shoot=async(k,i)=>new File([await Story.save(k)],`instagram-wrapped-${Story.year}-${String(i+1).padStart(2,'0')}-${k}.png`,{type:'image/png'});
 let batch=null;const all=$('[data-do=all]');const fresh=()=>{batch=null;all.textContent='Save every slide'};
 async function everything(){
   if(batch){const b=batch;fresh();stat.textContent=await give(b);return}
   const k=Story.keys,out=[];all.disabled=true;for(let i=0;i<k.length;i++){all.textContent=`Drawing ${i+1} of ${k.length}`;await wait(20);out.push(await shoot(k[i],i))}all.disabled=false;
-  if(canShare(out)){batch=out;all.textContent=`Ready. Save ${out.length} pictures`}else{download(await zip(out));fresh();stat.textContent='Saved as a zip.'}}
+  if(canShare(out)){batch=out;all.textContent=`Ready. Save ${out.length} pictures`}else{download(await zip(out));fresh();stat.textContent=saved('Saved as a zip.')}}
 function chips(y){$('#years').replaceChildren(...years.map(v=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',v===y);b.onclick=async()=>{const d=await count({year:v});chips(v);menu.close();Story.load(d.r,d.pics)};return b}));$('#yearrow').hidden=years.length<2}
-Story.menu(async g=>{if(g==='save'){const b=await shoot(Story.key,Story.at);give([b]);return}fresh();stat.textContent='';menu.showModal();$('#mh').focus({preventScroll:true})});
+const sheet=(s='')=>{fresh();stat.textContent=s;menu.showModal();$('#mh').focus({preventScroll:true})};
+Story.menu(async g=>{if(g!=='save'){sheet();return}const s=await give([await shoot(Story.key,Story.at)]);if(APP&&s&&s!=='Shared.')sheet(s)});
 $('#nbody').append($('#maths').cloneNode(true));$('#nbody .maths').removeAttribute('id');
 for(const d of [menu,notes])d.addEventListener('click',async e=>{if(e.target===d){d.close();return}const x=e.target.closest('[data-do]');if(!x)return;const w=x.dataset.do;
   if(w==='close')d.close();else if(w==='one')stat.textContent=await give([await shoot(Story.key,Story.at)]);else if(w==='all')everything();else if(w==='how'){menu.close();notes.showModal();$('#nh').focus({preventScroll:true});notes.scrollTop=0}else if(w==='exit'){d.close();leave()}});

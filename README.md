@@ -28,7 +28,7 @@ It lives at https://insta.lothnic.dev, on Vercel. Every push to `main` goes live
 |---|---|
 | `core.js` | Reads the export and works out every number |
 | `story.js` | Draws the slides |
-| `app.js` | Choosing a file, the menu, saving pictures |
+| `app.js` | Choosing a file, the reminder, the menu, saving pictures |
 | `index.html`, `style.css` | The page around it |
 | `example.js` | Answers for the made-up person on the front page |
 | `fonts.js` | The two typefaces, kept inside so the page never fetches anything |

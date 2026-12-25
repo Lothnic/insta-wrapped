@@ -31,7 +31,8 @@
     <h1 aria-label="Instagram Wrapped"><span aria-hidden="true">Instagram</span><span aria-hidden="true">Wrapped</span></h1>
     <p class="by">by <a class="lot" href="https://lothnic.dev" target="_blank" rel="noopener" aria-label="lothnic">LOTH<span class="flip">N</span>IC</a></p>
     <p class="lead">Your year of likes, reels and DMs, counted from the data file Instagram lets you download.</p>
-    <div class="do"><button class="btn" data-pick>Choose your file</button><a class="link" href="#get">I don’t have it yet</a></div>
+    <div id="inapp" class="msg"><p></p><button class="link">Copy the link</button><span role="status"></span></div>
+    <div class="do"><a class="btn" href="#get">Get my file</a><button class="link" data-pick>I have my file</button></div>
     <p class="fine">It’s read on this device and never uploaded. The numbers are plain maths, no AI.</p>
     <p id="msg" class="msg" role="alert" tabindex="-1"></p>
     <noscript><p class="msg on">This page does all its counting in your browser, so it needs JavaScript switched on.</p></noscript>
@@ -51,13 +52,15 @@
 <section id="get" class="band snow">
   <h2>Get your file</h2>
   <ol class="steps">
-    <li><h3>Open the export page</h3><p><a href="https://accountscenter.instagram.com/info_and_permissions/dyi/?source=external&amp;account_type=1&amp;format=JSON&amp;date_range=LAST_YEAR&amp;quality=LOW&amp;locale_override=en_US" target="_blank" rel="noopener noreferrer">Go straight to it</a> and log in. In the app, it’s under your profile, ☰, Accounts Centre, Your information and permissions, Export your information.</p></li>
+    <li><h3>Open the export page</h3><p class="do"><a class="btn" href="https://accountscenter.instagram.com/info_and_permissions/dyi/?source=external&amp;account_type=1&amp;format=JSON&amp;date_range=LAST_YEAR&amp;quality=LOW&amp;locale_override=en_US" target="_blank" rel="noopener noreferrer">Go to Instagram</a></p>
+      <p>Log in if it asks. In the app, it’s under your profile, ☰, Accounts Centre, Your information and permissions, Export your information.</p></li>
     <li><h3>Create an export</h3><p>Pick your Instagram account, then Export to device.</p></li>
     <li><h3>Check these three</h3>
       <dl class="set"><div><dt>Date range</dt><dd>Last year</dd></div><div><dt>Format</dt><dd>JSON</dd></div><div><dt>Media quality</dt><dd>Lowest</dd></div></dl>
-      <p>The link above asks for these, but look before you start. Format matters most: an HTML export can’t be counted. For earlier years too, pick All time.</p></li>
-    <li><h3>Start the export and wait</h3><p>Instagram emails you when it’s ready, which can take minutes or a few days. The download stays up for four days.</p></li>
-    <li><h3>Choose the zip here</h3><p>Leave it zipped. If Instagram split it into several, choose them all together.</p>
+      <p>The button above asks for these, but look before you start. Format matters most: an HTML export can’t be counted. For earlier years too, pick All time.</p></li>
+    <li><h3>Start the export and wait</h3><p>Instagram emails you when it’s ready, which can take minutes or a few days. The download stays up for four days.</p>
+      <p class="do"><button class="btn line" id="remind">Remind me tomorrow</button></p><p id="rstat" role="status"></p></li>
+    <li><h3>Choose the zip here</h3><p>Leave it zipped. If Instagram split it into several, choose them all together. On an iPhone it’s in Files, under Downloads. On Android it’s in Downloads.</p>
       <p class="do"><button class="btn" data-pick>Choose your file</button><button class="link" id="folder">I’ve already unzipped it</button></p></li>
   </ol>
 </section>
